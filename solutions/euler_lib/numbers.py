@@ -1,4 +1,5 @@
 import math
+import itertools
 
 def divisors(n:int)->set:
     divs = set()
@@ -8,6 +9,10 @@ def divisors(n:int)->set:
             divs.add(n//i)
     divs.add(n)
     return divs
+
+def permutations(n: int)->set:
+    perms = itertools.permutations(str(n))
+    return {int("".join(p)) for p in perms if p[0]!="0"}
 
 def proper_divisors(n:int)->set:
     pdivisors = divisors(n)
